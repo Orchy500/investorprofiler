@@ -238,7 +238,7 @@ html,body{height:100%;font-family:'Arimo',Arial,sans-serif;font-size:16px;backgr
 </div>
 <div id="pdf-template"></div>
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-var BREVO_API_KEY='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';
+var BREVO_API_KEY='';
 var params={};
 window.location.search.replace(/[?&]+([^=&]+)=([^&]*)/gi,function(m,k,v){params[k]=decodeURIComponent(v.replace(/\+/g,' '));});
 var clientName=params.client||'',clientEmail=params.email||'',clientRef=params.ref||'';
@@ -426,9 +426,9 @@ function sendToAdviser(pdfB64,fname,g){
     +'<tr><td style="padding:9px 14px;color:#888;border-bottom:1px solid #eee">Experience</td><td style="padding:9px 14px;color:#333;border-bottom:1px solid #eee">'+escH(g.eL)+' ('+g.exp+' / 15)</td></tr>'
     +'<tr><td style="padding:9px 14px;color:#888">Knowledge</td><td style="padding:9px 14px;color:#333">'+escH(g.kL)+' ('+g.know+' / 6)</td></tr>'
     +'</table></div></div>';
-  fetch('https://api.brevo.com/v3/smtp/email',{
+  fetch('/.netlify/functions/send-email',{
     method:'POST',
-    headers:{'Content-Type':'application/json','api-key':BREVO_API_KEY},
+    headers:{'Content-Type':'application/json'},
     body:JSON.stringify({
       sender:{name:'A&O Questionnaire',email:toEmail},
       to:[{email:toEmail,name:'Annetts & Orchard'}],
